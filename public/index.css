@@ -292,3 +292,40 @@ mark { color: var(--tinta); padding: 0.04em 0.18em; -webkit-box-decoration-break
     .porque-foto { margin-top: 12px; }
 
 }
+
+/* ---------- Temporada: nieve, promo y gorrito en el logo ---------- */
+.marca img { width: 48px; height: 48px; }
+
+.portada { position: relative; overflow: hidden; background: linear-gradient(180deg, #e8f0fa 0%, #ffffff 85%); }
+.portada > :not(.nieve) { position: relative; z-index: 1; }
+.nieve { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.copo {
+    position: absolute; top: -12px; width: var(--s); height: var(--s); border-radius: 50%;
+    background: #ffffff; opacity: var(--o); box-shadow: 0 0 3px rgba(10, 31, 68, 0.18);
+    animation: caer var(--d) linear var(--r) infinite;
+}
+@keyframes caer {
+    from { top: -12px; transform: translateX(0); }
+    to { top: 100%; transform: translateX(var(--x)); }
+}
+
+.promo {
+    grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 32px;
+    padding: 20px clamp(20px, 3vw, 40px); border-radius: 14px; text-align: center; color: #fff;
+    background: radial-gradient(circle at 15% 20%, #ee2b3b 0%, #c8102e 45%, #7d0a1c 100%);
+    border: 3px solid #ffd35a; box-shadow: 0 16px 36px rgba(160, 12, 36, 0.35);
+}
+.promo-cifra { font-size: clamp(84px, 11vw, 150px); font-weight: 800; line-height: 0.9; letter-spacing: -0.06em; color: #ffd35a; text-shadow: 0 5px 0 rgba(0, 0, 0, 0.25); }
+.promo-cifra span { font-size: 0.55em; vertical-align: top; letter-spacing: 0; margin-left: 0.08em; }
+.promo-mensaje { flex: 1 1 260px; display: grid; gap: 6px; text-align: left; }
+.promo-etiqueta { font-size: 15px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #ffd35a; }
+.promo-titulo { font-size: clamp(24px, 3vw, 44px); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.promo-boton { background: #ffd35a; color: #5c0613; font-weight: 800; animation: latido 1.8s ease-in-out infinite; }
+.promo-boton:hover { background: #fff; }
+@keyframes latido { 50% { transform: scale(1.07); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .copo { animation: none; }
+    .nieve { display: none; }
+    .promo-boton { animation: none; }
+}
